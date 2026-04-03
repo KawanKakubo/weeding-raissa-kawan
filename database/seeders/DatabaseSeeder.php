@@ -15,11 +15,23 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (! app()->isProduction()) {
+            $this->call(RsvpDemoSeeder::class);
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::query()->firstOrCreate(
+            ['email' => 'kawan@casamento.local'],
+            ['name' => 'Kawan', 'password' => 'casamento123']
+        );
+
+        User::query()->firstOrCreate(
+            ['email' => 'raissa@casamento.local'],
+            ['name' => 'Raissa', 'password' => 'casamento123']
+        );
+
+        User::query()->firstOrCreate(
+            ['email' => 'test@example.com'],
+            ['name' => 'Test User', 'password' => 'password']
+        );
     }
 }
